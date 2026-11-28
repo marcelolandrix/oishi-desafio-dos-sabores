@@ -1,5 +1,5 @@
 const prefix = 'oishi-desafio-dos-sabores:';
-const cacheName = prefix + 'v1';
+const cacheName = prefix + 'v2';
 const artworkCatalog = './assets/artwork.json';
 const files = [
   './', './index.html', './css/style.css', './manifest.webmanifest',

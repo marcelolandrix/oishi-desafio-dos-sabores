@@ -15,7 +15,7 @@ A Aventura sorteia duas perguntas de cada categoria no nível escolhido. O modo 
 3. Em `assets/artwork.json`, liste somente os arquivos adicionados. Use caminhos relativos a `assets/`, por exemplo `["logo/oishi-logo.png", "characters/turma-completa.png"]`.
 4. Aumente a versão do cache em `sw.js` e teste os novos arquivos online e offline.
 
-O jogo apresenta espaços reservados enquanto as artes oficiais estiverem ausentes. Os WebP das pastas de fundos são padrões decorativos locais. Os ícones da PWA são símbolos provisórios e podem ser trocados por ícones oficiais nos mesmos tamanhos.
+Os cinco retratos fornecidos estão incluídos em WebP. Eles compõem a galeria na abertura e no resultado enquanto a ilustração coletiva não for adicionada. A arte individual aceita WebP ou PNG, com preferência pelo PNG quando ambos constam no catálogo. O jogo apresenta espaços reservados para artes ausentes. Os WebP das pastas de fundos são padrões decorativos locais. Os ícones da PWA são símbolos provisórios e podem ser trocados por ícones oficiais nos mesmos tamanhos.
 
 ## Editar as perguntas
 
@@ -40,7 +40,7 @@ NODE_PATH=/tmp/oishi-test/node_modules node tests/browser.cjs
 1. Envie o conteúdo para a raiz da branch `main` de um repositório público no GitHub. O slug sugerido é `oishi-desafio-dos-sabores`, pois o GitHub restringe a pontuação de nomes de repositório.
 2. No GitHub, vá a **Settings → Pages**. Em **Build and deployment**, escolha **Deploy from a branch**, selecione **main** e **/(root)** e salve.
 3. Em **Settings → Pages**, aguarde a conclusão do deploy e copie o endereço mostrado em **Visit site**. O formato comum é `https://SEU-USUARIO.github.io/oishi-desafio-dos-sabores/`.
-4. Em cada atualização de código, conteúdo ou imagens, troque `v1` em `sw.js` pela próxima versão. Publique a mudança junto dos demais arquivos. O navegador ativa o novo cache e remove os caches antigos do jogo. Recarregue a página após a atualização do service worker.
+4. Em cada atualização de código, conteúdo ou imagens, aumente a versão em `sw.js`. Publique a mudança junto dos demais arquivos. O navegador ativa o novo cache e remove os caches antigos do jogo. Recarregue a página após a atualização do service worker.
 5. Para instalar, use o menu de instalação do Chrome ou **Compartilhar → Adicionar à Tela de Início** no Safari do iPhone ou iPad. O jogo fica disponível offline após o primeiro carregamento completo.
 
 ## Criar o QR Code

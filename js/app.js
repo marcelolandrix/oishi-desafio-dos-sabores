@@ -27,6 +27,7 @@ function teamArt() {
   return art('characters/turma-completa.png', 'Ilustração da Turma do Oishi-kun', `
     <div class="ornament" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
     <div class="art-plaque"><span aria-hidden="true">✿</span><strong>Turma do<br>Oishi-kun</strong><small>日本 <b>✦</b> BRASIL</small></div>
+    <div class="team-gallery" role="group" aria-label="Retratos da Turma do Oishi-kun">${characters.map(characterArt).join('')}</div>
     <div class="art-names">${characters.map(host => `<span>${host.name}</span>`).join('')}</div>`, 'team-art');
 }
 
@@ -37,22 +38,30 @@ function characterArt(host) {
 
 function loadArtwork(root) {
   root.querySelectorAll('[data-art]').forEach(holder => {
-    const { art: src, alt } = holder.dataset;
-    if (!artStatus.has(src)) {
-      artStatus.set(src, officialArtwork.then(paths => paths.has(src) && new Promise(resolve => {
-        const image = new Image();
-        image.onload = () => resolve(true);
-        image.onerror = () => resolve(false);
-        image.src = src;
-      })));
+    const { art: preferred, alt } = holder.dataset;
+    if (!artStatus.has(preferred)) {
+      artStatus.set(preferred, officialArtwork.then(paths => {
+        const alternate = preferred.replace(/\.png$/, '.webp');
+        const src = [preferred, alternate].find(path => paths.has(path));
+        if (!src) return null;
+        return new Promise(resolve => {
+          const image = new Image();
+          image.onload = () => resolve(src);
+          image.onerror = () => resolve(null);
+          image.src = src;
+        });
+      }));
     }
-    artStatus.get(src).then(available => {
-      if (!available || !holder.isConnected) return;
+    artStatus.get(preferred).then(src => {
+      if (!src || !holder.isConnected) return;
       const image = new Image();
       image.alt = alt;
       image.src = src;
       holder.classList.add('has-art');
       holder.replaceChildren(image);
+      if (holder.parentElement.classList.contains('team-gallery')) {
+        holder.closest('.team-art').classList.add('has-gallery');
+      }
     });
   });
 }

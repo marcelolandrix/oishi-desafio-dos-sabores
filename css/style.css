@@ -184,3 +184,23 @@ progress::-moz-progress-bar { background: var(--red); border-radius: 100px; }
 }
 .hero { background-image: linear-gradient(#fff4dce8, #fff4dce8), url('../assets/backgrounds/menu.webp'); background-size: auto; }
 .quiz { background-image: linear-gradient(#fffdf7db, #fffdf7db), url('../assets/backgrounds/quiz.webp'); background-size: auto; }
+.team-gallery { display: none; }
+.team-art.has-gallery { padding: 24px 18px; }
+.team-art.has-gallery .art-plaque, .team-art.has-gallery .art-names { display: none; }
+.has-gallery .team-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 435px);
+}
+.team-gallery .portrait {
+  grid-column: span 2;
+  min-height: 0;
+  aspect-ratio: 1;
+  border: 1px solid #ffdb97;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 0;
+}
+.team-gallery .portrait:nth-child(4) { grid-column: 2 / span 2; }
+.team-gallery .portrait img { width: 100%; height: 100%; object-fit: contain; background: #b1a6a8; }
