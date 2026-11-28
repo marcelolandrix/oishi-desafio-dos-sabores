@@ -23,6 +23,8 @@ const { chromium, webkit } = require('playwright');
     const manifest = await page.evaluate(() => fetch('./manifest.webmanifest').then(response => response.json()));
     assert.equal(manifest.start_url, './');
     assert.equal(manifest.icons.length, 2);
+    const logo = page.locator('#brand-art img[alt="Logomarca oficial OiSH!"]');
+    await logo.waitFor();
     await page.locator('.team-gallery img').last().waitFor();
     assert.equal(await page.locator('.team-gallery img').count(), 5);
     const noOverflow = async () => assert.ok(await page.evaluate(() =>
@@ -83,6 +85,7 @@ const { chromium, webkit } = require('playwright');
 
     await context.setOffline(true);
     await page.reload();
+    await logo.waitFor();
     await click('JOGAR');
     await page.locator('[data-action="mode:comic"]').click();
     await play(10, [0, 1]);
