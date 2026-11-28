@@ -68,7 +68,7 @@ const { chromium, webkit } = require('playwright');
     await page.getByText('Pergunta 1 de 10').waitFor();
     assert.equal(await page.locator('#points').textContent(), '0 pontos');
 
-    await click('Voltar ao início');
+    await click('Turma do Oishi-kun, início');
     await click('JOGAR');
     await page.locator('[data-action="mode:character"]').click();
     await page.locator('.character-card').first().getByRole('button').click();
